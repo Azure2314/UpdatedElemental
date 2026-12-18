@@ -1,3 +1,4 @@
+
 package com.elementalmythics.ability;
 
 import com.elementalmythics.ElementalMythicsPlugin;
@@ -180,8 +181,6 @@ public final class AbilityManager {
                 circleWorld.spawnParticle(Particle.SMOKE, p, 1, 0.1, 0.18, 0.1, 0.01);
                 circleWorld.spawnParticle(Particle.SOUL_FIRE_FLAME, p, 1, 0.1, 0.16, 0.1, 0.005);
             }
-            // Burn hostile players standing on the temporary nether floor until the circle ends.
-            // Scatter ash, embers and smoke throughout the floor, not just around its rim.
             for (int i = 0; i < 36; i++) {
                 double angle = ThreadLocalRandom.current().nextDouble(Math.PI * 2.0);
                 double distance = Math.sqrt(ThreadLocalRandom.current().nextDouble()) * radius;
@@ -253,8 +252,6 @@ public final class AbilityManager {
             if (dx * dx + dz * dz > zone.radius * zone.radius) continue;
             BlockKey key = new BlockKey(block.getWorld().getUID(), block.getX(), block.getY(), block.getZ());
             zone.originals.putIfAbsent(key, block.getBlockData().clone());
-            // Bucket events fire before Bukkit finishes placing the fluid. Replace the exact
-            // destination on the next tick so water cannot appear beside the lava.
             Bukkit.getScheduler().runTask(plugin, () -> {
                 InfernalZone active = infernalZones.get(zone.ownerId);
                 if (active == null || !active.worldId.equals(block.getWorld().getUID())) return;
@@ -331,8 +328,6 @@ public final class AbilityManager {
                 return;
             }
             elapsed[0]++;
-            // Velocity-based dash: no teleporting, so the player's camera remains free.
-            // Re-read look direction every tick so the player can steer while dashing.
             Vector look = player.getLocation().getDirection().setY(0);
             if (look.lengthSquared() < 0.0001) look = player.getVelocity().clone().setY(0);
             if (look.lengthSquared() < 0.0001) look = new Vector(0, 0, 1);
@@ -340,7 +335,6 @@ public final class AbilityManager {
             double speed = damagePlayers ? 1.05 : 1.45;
             Vector current = player.getVelocity();
             Vector velocity = look.multiply(speed);
-            // Preserve vertical momentum for mace/spear-style combos and normal falling.
             velocity.setY(current.getY());
             Location predicted = player.getLocation().clone().add(velocity.clone().multiply(0.65));
             if (phaseWebs) {
@@ -555,7 +549,10 @@ public final class AbilityManager {
         if (trusts.isTrusted(attacker.getUniqueId(), target.getUniqueId())) return;
         String key = "mace.spike_passive";
         if (!cooldowns.ready(attacker.getUniqueId(), key)) return;
+
+        // FIX: counter() reads the hit count; setCounter() only saves it.
         int hits = cooldowns.counter(attacker.getUniqueId(), "mace.spike_hits", 0);
+
         if (hits < 3) {
             cooldowns.setCounter(attacker.getUniqueId(), "mace.spike_hits", hits + 1);
             attacker.sendActionBar(net.kyori.adventure.text.Component.text("§bSpiky Traps charge: " + (hits + 1) + "/3"));
