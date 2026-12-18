@@ -1,0 +1,109 @@
+# ElementalMythics - Paper 1.21.11
+# Potion effect levels are written as normal levels (I = 1, II = 2, etc.).
+
+ritual:
+  duration-seconds: 1500 # 25 minutes; the crafter must remain in the exact same block.
+
+weapons:
+  frostmourne:
+    name: "&b&lFrostmourne"
+    lore:
+      - "&7A blade forged in eternal winter."
+      - "&bFrozen Touch &7- freezes enemy players."
+      - "&bFrost Aura &7- press F."
+      - "&bFrozen Guardians &7- Shift + F."
+  infernal_axe:
+    name: "&c&lInfernal Reaver"
+    lore:
+      - "&7A nether-forged axe burning with ancient power."
+      - "&cWither Touch &7- applies Wither on hit."
+      - "&cPress F &7- Infernal Circle."
+      - "&cShift + F &7- Ember Dash."
+  frost_mace:
+    name: "&b&lFrostbound Mace"
+    lore:
+      - "&7A mace shaped by a frozen gale."
+      - "&bSpiky Traps &7- charge with 3 hits; the next hit triggers."
+      - "&bPress F &7- Gale Dash (2 charges)."
+      - "&bShift + F &7- arm Igloo Slam; land a falling smash."
+
+passives:
+  frozen_touch:
+    duration-seconds: 3
+    cooldown-seconds: 35
+  wither_touch:
+    duration-ticks: 50 # 2.5 seconds
+    cooldown-seconds: 20
+  spiky_traps:
+    duration-seconds: 3
+    cooldown-seconds: 40
+
+effects:
+  frostbite:
+    duration-seconds: 5
+    slowness-level: 4 # Slowness IV; jump is blocked while the effect lasts.
+
+abilities:
+  frost_aura:
+    range: 5.0
+    duration-seconds: 5
+    effect-duration-seconds: 5
+    cooldown-seconds: 45
+    effects:
+      SLOWNESS: 2
+      WEAKNESS: 1
+      BLINDNESS: 1
+  frozen_guardians:
+    count: 5
+    duration-seconds: 10
+    cooldown-seconds: 120
+    target-range: 18.0
+    shoot-interval-ticks: 20
+  guardian_blessing:
+    duration-seconds: 10
+  infernal_circle:
+    range: 6.0
+    duration-seconds: 5.5
+    cooldown-seconds: 65
+  ember_dash:
+    range: 5.0
+    damage: 6.0 # 3 hearts
+    cooldown-seconds: 80
+  gale_dash:
+    range: 11.0
+    cooldown-seconds: 100 # two uses, then this cooldown begins
+  igloo_slam:
+    duration-seconds: 10
+    cooldown-seconds: 120
+
+# Recipe editor saves directly into these values. Every occupied cell consumes one item.
+recipes:
+  frostmourne:
+    shape:
+      - "BFB"
+      - "NSN"
+      - " B "
+    ingredients:
+      B: BLUE_ICE
+      F: NETHER_STAR
+      N: NETHERITE_INGOT
+      S: NETHERITE_SWORD
+  infernal_axe:
+    shape:
+      - "LNL"
+      - "NAN"
+      - " N "
+    ingredients:
+      L: MAGMA_CREAM
+      N: NETHERITE_INGOT
+      A: ANCIENT_DEBRIS
+  frost_mace:
+    shape:
+      - " B "
+      - "NHN"
+      - " E "
+    ingredients:
+      B: BLUE_ICE
+      N: NETHERITE_INGOT
+      H: HEAVY_CORE
+      E: ECHO_SHARD
