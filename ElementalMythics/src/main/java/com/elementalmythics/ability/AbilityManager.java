@@ -555,7 +555,7 @@ public final class AbilityManager {
         if (trusts.isTrusted(attacker.getUniqueId(), target.getUniqueId())) return;
         String key = "mace.spike_passive";
         if (!cooldowns.ready(attacker.getUniqueId(), key)) return;
-        int hits = cooldowns.setCounter(attacker.getUniqueId(), "mace.spike_hits", 0);
+        int hits = cooldowns.counter(attacker.getUniqueId(), "mace.spike_hits", 0);
         if (hits < 3) {
             cooldowns.setCounter(attacker.getUniqueId(), "mace.spike_hits", hits + 1);
             attacker.sendActionBar(net.kyori.adventure.text.Component.text("§bSpiky Traps charge: " + (hits + 1) + "/3"));
