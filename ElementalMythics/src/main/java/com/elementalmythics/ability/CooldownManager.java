@@ -20,8 +20,11 @@ public final class CooldownManager {
     }
 
     public void start(UUID player, String key, long durationMillis) {
-        data.setCooldownEnd(player, key,
-                System.currentTimeMillis() + Math.max(0L, durationMillis));
+        data.setCooldownEnd(
+                player,
+                key,
+                System.currentTimeMillis() + Math.max(0L, durationMillis)
+        );
     }
 
     public int counter(UUID player, String key, int fallback) {
@@ -34,6 +37,7 @@ public final class CooldownManager {
 
     public String formatRemaining(UUID player, String key) {
         long seconds = Math.max(1, (remainingMillis(player, key) + 999) / 1000);
+
         return seconds >= 60
                 ? (seconds / 60) + "m " + (seconds % 60) + "s"
                 : seconds + "s";
